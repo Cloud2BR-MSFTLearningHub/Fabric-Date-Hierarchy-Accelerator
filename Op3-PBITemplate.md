@@ -33,7 +33,7 @@ Last updated: 2025-07-17
 
 3. Add Prebuilt Hierarchies and Measures
     - In the Power BI model, create date hierarchies (e.g., Year > Quarter > Month > Day, Fiscal, ISO Week).
-    - Add DAX measures for YTD, MTD, QTD, Prior Year, Holidays, etc. (reuse from your advanced-dax-measures.txt).
+    - Author and validate DAX measures for YTD, MTD, QTD, prior year, and holidays as needed. This repository does not include an `advanced-dax-measures.txt` file.
 4. Save as a Power BI Template (.PBIT)
     - Go to File > Export > Power BI template (.pbit).
     - This template will include the model structure, hierarchies, and measures, but not the data.
@@ -42,7 +42,7 @@ Last updated: 2025-07-17
 
 5. Version Control and CI/CD
     - Store the .pbit file in your GitHub or Azure DevOps repository.
-    - Use deployment pipelines in Fabric or Power BI Service to automate deployment of the template to workspaces.
+    - Publish supported Power BI items and use deployment pipelines for those items; do not assume pipelines deploy a `.pbit` file directly.
 6. Report Creation: Users can create new reports by opening the .pbit template, ensuring all reports use the standardized date table, hierarchies, and measures.
 
 <!-- START BADGE -->

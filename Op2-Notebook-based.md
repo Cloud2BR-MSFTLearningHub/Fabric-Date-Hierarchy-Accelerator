@@ -16,9 +16,7 @@ Last updated: 2025-07-17
    <https://github.com/user-attachments/assets/527c071a-2561-40b9-941e-3ca90ee8b9bd>
 
 > [!IMPORTANT]
-> Currently, you cannot attach a Lakehouse to a Fabric notebook via code, it must be done manually through the Fabric UI. Microsoft Fabric requires a Lakehouse
-> to be explicitly attached to the notebook session so that Spark knows where to read/write tables. This attachment is handled through the notebook interface,
-> not through PySpark code or a Spark config. <br/>
+> For this sample's unqualified `saveAsTable` call, attach the intended default Lakehouse before execution. Other programmatic and fully qualified access patterns exist; see [NotebookUtils](https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-notebook-management). <br/>
 >
 > - Open your notebook in Fabric. <br/>
 > - In the left-panel, click `Add data item`, and choose from the dropdown. <br/>
@@ -40,7 +38,7 @@ Last updated: 2025-07-17
 
     <https://github.com/user-attachments/assets/09336541-224d-49da-b050-2beba2f225a9>
 
-3. Run all cells to generate and save the date table.
+3. Review the notebook first: it overwrites `date_table` on every run. Its fiscal-year formula labels January-start years one year too high; correct and test that case before changing the start month to January. Run only against an approved demo target.
 
     <https://github.com/user-attachments/assets/f9c9fee2-d9fc-492c-97f2-18f46a8b811e>
 
@@ -56,12 +54,15 @@ Last updated: 2025-07-17
 > [!IMPORTANT]
 > Use a Fabric Data Warehouse (not a Lakehouse SQL endpoint) if you want to run CREATE TABLE or CTAS statements.
 
+> [!WARNING]
+> The historical T-SQL notebook is not ready to run or schedule as supplied. It generates at most 1,000 dates, ignores the parameters table, appends duplicates on rerun, and drops `dbo.DateTable`. Redesign and test it in an isolated warehouse before use; do not run it against production data.
+
 <https://github.com/user-attachments/assets/6d0f86b6-8529-4ad0-a14e-20dfa3df1a00>
 
 1. Create a new notebook in Fabric (choose T-SQL kernel) or use a T-SQL script activity in a pipeline.
 2. Paste, or [upload the notebook](./src/notebook-date-hierarchy-tsql.ipynb). 
-3. Run all cells to generate and save the date table.
-4. The table dbo.DateTable will be created in your Lakehouse or Warehouse.
+3. Review and correct the notebook's limitations above before running it in an isolated warehouse.
+4. Validate coverage and uniqueness of the resulting `dbo.DateTable`.
 
       <img width="700" alt="image" src="https://github.com/user-attachments/assets/ffb517d0-8fac-4e8a-8b57-b5dbb29afca7">
          
@@ -71,12 +72,12 @@ Last updated: 2025-07-17
 > **Best practices:**
 >
 > - All transformations and calculations are performed using **T-SQL** to ensure compatibility with Microsoft Fabric Data Warehouse and optimal performance.  
-> - The solution is designed to be **parameter-driven** for easy reuse across different projects and environments.  
+> - The historical SQL notebook uses hard-coded values; do not assume its parameters table controls generation.  
 > - The output table (e.g., `DateTableFinal`) can be **shared across Power BI datasets** to maintain consistency in time intelligence across reports.  
 > - For ongoing maintenance:  
->   - Update the **end date** in the source `DateRange` table as needed.  
+>   - Update and test the date-generation logic and range as needed.  
 >   - Refresh the **holiday list** to reflect current and upcoming public holidays.  
-> - Avoid using temporary tables or table variables, as they are **currently not supported** in Fabric Data Warehouse. Use **permanent staging tables** or **CTEs** instead.  
+> - Fabric Warehouse supports session-scoped [temporary tables](https://learn.microsoft.com/en-us/fabric/data-warehouse/temp-tables), subject to documented limitations.  
 > - Consider wrapping logic in **stored procedures** or **pipelines** for automation and scheduling.
 
 <!-- START BADGE -->

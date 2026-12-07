@@ -18,7 +18,7 @@ Start from [`src/dynamic-date-table.pq`](https://github.com/Cloud2BR-MSFTLearnin
 1. Open the target Fabric workspace and create a **Dataflow Gen2** item.
 2. Add a **Blank query** and open the Advanced Editor.
 3. Paste the Power Query template from the repository.
-4. Set the destination to the Lakehouse, Warehouse, or supported Power BI destination.
+4. Set a supported destination, such as a Lakehouse or Warehouse.
 5. Name the output table consistently, such as `DateTable`.
 6. Refresh and verify the generated fields and data range.
 

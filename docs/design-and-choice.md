@@ -1,6 +1,6 @@
 # Design and choose an approach
 
-The accelerator has three compatible implementation paths. Each produces a governed date table that can feed a Power BI semantic model, Direct Lake workload, or Fabric warehouse.
+The accelerator describes two date-table generation paths and a separate template-authoring workflow. Governance, hierarchy creation, and measures require additional configuration and validation.
 
 ## Choose the right path
 

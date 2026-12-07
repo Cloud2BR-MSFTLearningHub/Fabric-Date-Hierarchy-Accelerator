@@ -10,8 +10,7 @@ Last updated: 2025-10-15
 
 ----------
 
-> `Power BI currently does not support built-in date hierarchies in DirectQuery or Direct Lake modes1`. This means the usual auto-generated hierarchy (Year > Quarter > Month > Day) won’t appear by default.
-> Automating date hierarchies in Power BI and Microsoft Fabric eliminates repetitive manual work, ensures consistency, and accelerates report development. Leveraging Direct Lake improves report performance and enables real-time analytics. This `toolkit` provides scripts, templates, and configuration files to `standardize and automate hierarchy creation`, making it easier for teams to deliver high-quality, performant analytics solutions.
+> Automatic date/time tables apply to eligible Import columns, not DirectQuery or Direct Lake columns. Explicit date tables and hierarchies can provide a consistent calendar across models. Direct Lake performance and freshness depend on the workload and configuration. See [Microsoft's date table guidance](https://learn.microsoft.com/en-us/power-bi/guidance/model-date-tables).
 
 > [!IMPORTANT]
 > Please note that `these demos are intended as a guide and are based on my personal experiences. For official guidance, support, or more detailed information, please refer to Microsoft's official documentation or contact Microsoft directly`: [Microsoft Sales and Support](https://support.microsoft.com/contactus?ContactUsExperienceEntryPointAssetId=S.HP.SMC-HOME)
@@ -74,33 +73,15 @@ From [Microsoft Documentation](https://learn.microsoft.com/pt-br/fabric/fundamen
 > Depending on the approach you take, you may use some, all, or none of these prerequisites.
 
 - [Power BI Desktop](https://powerbi.microsoft.com/)
-- [Node.js](https://nodejs.org/) (for running review scripts)
-- [Git](https://git-scm.com/) (for cloning the repository)
-- Install Chocolatey (One-Time Setup)
-  1. **Open PowerShell as Administrator**
-  2. Run this command:
-
-     ```powershell
-     Set-ExecutionPolicy Bypass -Scope Process -Force; `
-     [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; `
-     iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
-     ```
-
-  3. After installation, restart your terminal and run:
-
-     ```powershell
-     choco install make
-     ```
-
-        <https://github.com/user-attachments/assets/52536caf-36c2-4b1e-a42b-e64e3d6b403a>
+- Access to a Fabric workspace and the permissions required for the selected approach.
 
 ## Automation Walkthrough
 
 1. Prepare Your Workspace: Install [prerequisites](#prerequisites), and clone this repository.
 2. Ensure you have access to your [Microsoft Fabric workspace](https://app.fabric.microsoft.com/).
-3. [Option 1](./Op1-DataflowGen2.md): A parameterized Power Query script that generates a `reusable date table`. It supports fiscal logic, holidays, and time intelligence (YTD, MTD, etc.), and stores the result in a Lakehouse for Direct Lake consumption.
+3. [Option 1](./Op1-DataflowGen2.md): A Power Query script that generates a reusable date table with fiscal, ISO-week, and holiday fields. Add time-intelligence measures in the semantic model.
 4. [Option 2](./Op2-Notebook-based.md): For those who prefer a code-first approach, this option uses Fabric notebooks to generate the date table and write it to a Lakehouse. It’s ideal for advanced logic and pipeline integration.
-5. [Option 3](./Op3-PBITemplate.md): A semantic model template that includes preconfigured hierarchies and measures. This is useful for teams looking to standardize reporting and accelerate development.
+5. [Option 3](./Op3-PBITemplate.md): Instructions for creating your own semantic model template. No prebuilt `.pbit` or measures file is included.
 
 ## Best Practices
 

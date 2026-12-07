@@ -35,11 +35,17 @@ let
     AddMonth = Table.AddColumn(AddYear, "Month", each Date.Month([Date])),
     AddDay = Table.AddColumn(AddMonth, "Day", each Date.Day([Date])),
     AddQuarter = Table.AddColumn(AddDay, "Quarter", each Date.QuarterOfYear([Date])),
-    AddISOWeek = Table.AddColumn(AddQuarter, "ISOWeek", each Date.WeekOfYear([Date], Day.Monday)),
+    AddISOWeek = Table.AddColumn(AddQuarter, "ISOWeek", each
+        let Thursday = Date.AddDays([Date], 3 - Date.DayOfWeek([Date], Day.Monday))
+        in Number.IntegerDivide(Date.DayOfYear(Thursday) - 1, 7) + 1
+    ),
+    AddISOYear = Table.AddColumn(AddISOWeek, "ISOYear", each
+        Date.Year(Date.AddDays([Date], 3 - Date.DayOfWeek([Date], Day.Monday)))
+    ),
 
     // Add fiscal year column based on fiscal year start month
-    AddFiscalYear = Table.AddColumn(AddISOWeek, "FiscalYear", each 
-        if Date.Month([Date]) >= FiscalYearStartMonth 
+    AddFiscalYear = Table.AddColumn(AddISOYear, "FiscalYear", each 
+        if FiscalYearStartMonth > 1 and Date.Month([Date]) >= FiscalYearStartMonth 
         then Date.Year([Date]) + 1 
         else Date.Year([Date])
     ),
@@ -74,6 +80,7 @@ let
         {"Day", Int64.Type},
         {"Quarter", Int64.Type},
         {"ISOWeek", Int64.Type},
+        {"ISOYear", Int64.Type},
         {"FiscalYear", Int64.Type},
         {"FiscalQuarter", Int64.Type},
         {"FiscalMonth", Int64.Type},

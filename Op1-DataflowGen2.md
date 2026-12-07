@@ -53,10 +53,11 @@ Last updated: 2025-07-17
 
     <https://github.com/user-attachments/assets/111512e1-0c6c-493b-a9ad-205788a72146>
 
-7. Load it into, this makes the date table available for modeling and DAX calculations.
+7. Configure a supported destination and refresh the dataflow. This makes the date table available for modeling and DAX calculations.
     - A Lakehouse (if using Data Engineering),
-    - A Warehouse, or
-    - A Power BI dataset (if using Power BI experience).
+    - A Warehouse.
+
+    Check the current [destination support](https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-data-destinations-and-managed-settings) for the item and connector.
 
         <img width="700" alt="image" src="https://github.com/user-attachments/assets/a783661f-3cc1-4582-b211-27b14f1f3a96">
 
